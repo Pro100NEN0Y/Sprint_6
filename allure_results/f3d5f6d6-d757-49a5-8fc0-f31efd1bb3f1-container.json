@@ -1,0 +1,1 @@
+{"uuid": "3418b7e3-8bf5-4ea7-8a98-c2347ae1b5bc", "befores": [{"name": "rent_time", "status": "passed", "start": 1783616816258, "stop": 1783616816258}], "afters": [{"name": "rent_time::<lambda>", "start": 1783616817287}], "start": 1783616816258, "stop": 1783616817287}

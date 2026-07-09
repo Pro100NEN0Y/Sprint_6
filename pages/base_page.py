@@ -5,7 +5,7 @@ from selenium.webdriver.support.wait import WebDriverWait
 
 class BasePage:
     
-    LOGO_SCOOTER = (By.XPATH, ".//img[@alt='Scooter']")
+    LOGO_SCOOTER = (By.XPATH, ".//img[@alt='Scooter']") 
 
     def __init__(self, driver):
         self.driver = driver
@@ -23,3 +23,10 @@ class BasePage:
         WebDriverWait(self.driver, 10).until(
             EC.element_to_be_clickable(locator)
         ).click()
+
+    @allure.step("Прокручиваем страницу до элемента {locator}")
+    def scroll_to_element(self, locator):
+        element = WebDriverWait(self.driver, 10).until(
+            EC.presence_of_element_located(locator)
+        )
+        self.driver.execute_script("arguments[0].scrollIntoView();", element)
